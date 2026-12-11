@@ -90,7 +90,6 @@ export default function ArtworkDetail() {
               </Link>
             )}
           </div>
-          <div className={styles.topRowMetaSpacer} />
         </div>
         <div className={styles.layout}>
           <div className={styles.media}>
@@ -146,41 +145,47 @@ export default function ArtworkDetail() {
           </div>
 
           <dl className={styles.meta}>
-            <dt>TITLE</dt>
-            <dd>{artwork.title}</dd>
-            <dt>DATE</dt>
-            <dd>{artwork.captureDate}</dd>
-            <dt>MEDIUM</dt>
-            <dd>{artwork.medium ?? '—'}</dd>
+            <div className={styles.metaItem}>
+              <dt>TITLE</dt>
+              <dd>{artwork.title}</dd>
+            </div>
+            <div className={styles.metaItem}>
+              <dt>DATE</dt>
+              <dd>{artwork.captureDate}</dd>
+            </div>
+            <div className={styles.metaItem}>
+              <dt>MEDIUM</dt>
+              <dd>{artwork.medium ?? '—'}</dd>
+            </div>
             {artwork.physicalSize && (
-              <>
+              <div className={styles.metaItem}>
                 <dt>SIZE</dt>
                 <dd>{artwork.physicalSize}</dd>
-              </>
+              </div>
             )}
             {artwork.shows && (
-              <>
+              <div className={styles.metaItem}>
                 <dt>SHOWS</dt>
                 <dd>{artwork.shows}</dd>
-              </>
-            )}
-            {artwork.notes && (
-              <>
-                <dt>NOTES</dt>
-                <dd>{artwork.notes}</dd>
-              </>
+              </div>
             )}
             {artwork.series.length > 0 && (
-              <>
+              <div className={styles.metaItem}>
                 <dt>SERIES</dt>
                 <dd>{artwork.series.join(', ')}</dd>
-              </>
+              </div>
             )}
             {artwork.bodyOfWork && (
-              <>
+              <div className={styles.metaItem}>
                 <dt>COLLECTION</dt>
                 <dd>{artwork.bodyOfWork}</dd>
-              </>
+              </div>
+            )}
+            {artwork.notes && (
+              <div className={styles.metaItem}>
+                <dt>NOTES</dt>
+                <dd>{artwork.notes}</dd>
+              </div>
             )}
           </dl>
         </div>

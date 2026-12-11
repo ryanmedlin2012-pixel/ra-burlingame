@@ -14,8 +14,7 @@
 
 .layout {
   display: flex;
-  align-items: flex-start;
-  gap: var(--space-8);
+  flex-direction: column;
 }
 
 .media {
@@ -23,19 +22,7 @@
   min-width: 0;
 }
 
-@media (max-width: 767px) {
-  .layout {
-    flex-direction: column;
-  }
-}
-
-/* Mirrors .layout's flex structure (same gap, same 240px meta-column
-   basis) so topRowMedia's right edge — where NEXT sits — lines up exactly
-   with .media's right edge (the image container) below it, at any width. */
 .topRow {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-8);
   margin-bottom: var(--space-4);
 }
 
@@ -45,16 +32,6 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-}
-
-.topRowMetaSpacer {
-  flex: 0 0 240px;
-}
-
-@media (max-width: 767px) {
-  .topRowMetaSpacer {
-    display: none;
-  }
 }
 
 .back,
@@ -146,19 +123,20 @@
 }
 
 .meta {
-  flex: 0 0 240px;
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: var(--space-2) var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-8);
   font-size: var(--text-sm);
   margin: 0;
+  padding-top: var(--space-4);
+  justify-content: center;
 }
 
-@media (max-width: 767px) {
-  .meta {
-    flex-basis: auto;
-    width: 100%;
-  }
+.metaItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-width: 320px;
 }
 
 .meta dt {
