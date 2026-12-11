@@ -303,7 +303,6 @@ CARD_ZOOM_OVERRIDES: dict[str, float] = {
 CARD_CROP_OVERRIDES: dict[str, tuple[int, int, int, int]] = {
     "2013-07-13-helen-anne-01": (90, 100, 596, 598),  # just the Helen Reddy sleeve
     "2013-08-10-untitled-91-01": (223, 260, 1527, 1940),  # just the bust/poster panel, zoomed in
-    "2023-01-20-untitled-23-01": (6, 6, 494, 500),  # just the left (curved shape) panel
 }
 
 # Diptychs whose centered square card would land on the seam between the
@@ -317,6 +316,7 @@ CARD_PANEL: dict[str, str] = {
     "2011-10-16-new-religion-2-01": "right",
     "2013-08-03-new-religion-11-01": "left",
     "2013-07-14-untitled-8-01": "left",  # fresh meat market
+    "2023-01-20-untitled-23-01": "left",  # ressentiment — the curved shape
     "2023-01-24-untitled-30-01": "left",  # Untitled 2023, "Now a major motion picture"
 }
 CARD_PANEL_INSET = 0.04  # of the panel's width, off each side, so neither the seam nor the outer edge shows
@@ -330,6 +330,14 @@ def panel_box(art_box: tuple[int, int, int, int], side: str) -> tuple[int, int, 
     left = l if side == "left" else l + half
     return (round(left + inset), t, round(left + half - inset), b)
 
+
+# Shows a different photo of the piece as its main image and drops the
+# original main photo entirely, keeping the artwork id (and so its URL).
+# Keyed by artwork id; the value is the replacement photo's filename stem,
+# which must already be grouped with the piece.
+PRIMARY_PHOTO_OVERRIDES: dict[str, str] = {
+    "2023-01-20-untitled-23-01": "306",  # Untitled (ressentiment) — the brighter photo
+}
 
 CARD_BACKGROUND_OVERRIDES: dict[str, str] = {
     "2023-01-20-untitled-25-01": "#ffffff",  # Untitled (embrace)
@@ -868,12 +876,17 @@ def main():
         alternates = [r for r in members if r is not primary]
 
         artwork_id = Path(primary["original_path"]).stem
+        image_row = primary
+        swap = PRIMARY_PHOTO_OVERRIDES.get(artwork_id)
+        if swap:
+            image_row = next(r for r in alternates if Path(r["original_path"]).stem == swap)
+            alternates = [r for r in alternates if r is not image_row]
         title = prettify_title(deliberate_title(primary) or "Untitled")
         capture_date = CAPTURE_DATE_OVERRIDES.get(artwork_id, primary.get("capture_date") or "0000-00-00")
         year = int(capture_date[:4]) if capture_date[:4].isdigit() else None
-        width = int(primary["width"]) if primary.get("width") else None
-        height = int(primary["height"]) if primary.get("height") else None
-        megapixels = float(primary["megapixels"]) if primary.get("megapixels") else None
+        width = int(image_row["width"]) if image_row.get("width") else None
+        height = int(image_row["height"]) if image_row.get("height") else None
+        megapixels = float(image_row["megapixels"]) if image_row.get("megapixels") else None
         medium = (primary.get("proposed_inventory_medium") or primary.get("detected_medium_hint") or "").strip() or None
         body_of_work = (primary.get("body_of_work") or "").strip() or None
 
@@ -887,7 +900,7 @@ def main():
 
         thumb_rel = f"images/thumb/{artwork_id}.jpg"
         full_rel = f"images/full/{artwork_id}.jpg"
-        primary_path = Path(primary["original_path"])
+        primary_path = Path(image_row["original_path"])
         primary_crop = art_crop_for(primary_path, artwork_id)
         save_derivative(primary_path, repo_root / "public" / thumb_rel, THUMB_LONG_EDGE, THUMB_QUALITY, primary_crop)
         background_color = save_derivative(
@@ -909,7 +922,7 @@ def main():
         elif crop_box:
             card_thumb_rel = f"images/thumb/{artwork_id}-card.jpg"
             save_card_crop(
-                Path(primary["original_path"]), repo_root / "public" / card_thumb_rel, crop_box, THUMB_LONG_EDGE, THUMB_QUALITY
+                primary_path, repo_root / "public" / card_thumb_rel, crop_box, THUMB_LONG_EDGE, THUMB_QUALITY
             )
         # fillOverride is the color to force-display (piece-level wins if both
         # are set); None means "no explicit override, use backgroundColor only
