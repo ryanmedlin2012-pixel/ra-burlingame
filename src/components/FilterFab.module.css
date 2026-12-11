@@ -7,9 +7,13 @@
   flex-direction: column;
   align-items: flex-end;
   gap: var(--space-2);
+  /* the closed panel still takes up layout space here; only the button and
+     the open panel should catch taps, not the empty box around them */
+  pointer-events: none;
 }
 
 .fab {
+  pointer-events: auto;
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
@@ -62,6 +66,7 @@
 }
 
 .panelOpen {
+  pointer-events: auto;
   opacity: 1;
   transform: none;
   visibility: visible;

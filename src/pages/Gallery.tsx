@@ -14,6 +14,8 @@ import FilterFab from '../components/FilterFab';
 import GalleryGrid from '../components/GalleryGrid';
 import Footer from '../components/Footer';
 import FeaturedCarousel from '../components/FeaturedCarousel';
+import SwipeCarousel from '../components/SwipeCarousel';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import SeriesTiles from '../components/SeriesTiles';
 import styles from './Gallery.module.css';
 
@@ -39,6 +41,8 @@ export default function Gallery() {
     series,
     setSeries,
   } = useArtworks();
+  const isPhone = useMediaQuery('(max-width: 767px)');
+  const Carousel = isPhone ? SwipeCarousel : FeaturedCarousel;
   const linkQuery = buildFilterQuery({ search, sortKey, yearMin, yearMax, sizeBucket, series });
 
   const featuredParams = { search, sortKey, yearMin, yearMax, sizeBucket, series: FEATURED_SERIES };
@@ -72,7 +76,7 @@ export default function Gallery() {
       <div className={styles.page}>
         {series === 'all' ? (
           <>
-            <FeaturedCarousel title={FEATURED_SERIES} pieces={featuredPieces} linkQuery={featuredQuery} />
+            <Carousel title={FEATURED_SERIES} pieces={featuredPieces} linkQuery={featuredQuery} />
             <GalleryGrid
               artworks={artworks
                 .filter((a) => !a.series.includes(FEATURED_SERIES))
@@ -82,7 +86,7 @@ export default function Gallery() {
           </>
         ) : (
           <>
-            <FeaturedCarousel key={series} title={series} pieces={artworks} linkQuery={linkQuery} />
+            <Carousel key={series} title={series} pieces={artworks} linkQuery={linkQuery} />
             <SeriesTiles
               series={ACTIVE_SERIES.filter((s) => s !== series)}
               onSelect={(s) => {
