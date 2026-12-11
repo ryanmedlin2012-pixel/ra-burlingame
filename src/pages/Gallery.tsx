@@ -16,7 +16,10 @@ import FeaturedCarousel from '../components/FeaturedCarousel';
 import SeriesTiles from '../components/SeriesTiles';
 import styles from './Gallery.module.css';
 
-const FEATURED_SERIES = 'Psychological landscape';
+const FEATURED_SERIES = 'Recent work';
+
+/** Grid pieces that always sit at the end, whatever the sort. */
+const GRID_LAST_IDS = ['2026-03-23-lunar-01'];
 
 export default function Gallery() {
   const {
@@ -87,7 +90,12 @@ export default function Gallery() {
         {series === 'all' ? (
           <>
             <FeaturedCarousel title={FEATURED_SERIES} pieces={featuredPieces} linkQuery={featuredQuery} />
-            <GalleryGrid artworks={artworks} linkQuery={linkQuery} />
+            <GalleryGrid
+              artworks={artworks
+                .filter((a) => !a.series.includes(FEATURED_SERIES))
+                .sort((a, b) => Number(GRID_LAST_IDS.includes(a.id)) - Number(GRID_LAST_IDS.includes(b.id)))}
+              linkQuery={linkQuery}
+            />
           </>
         ) : (
           <>

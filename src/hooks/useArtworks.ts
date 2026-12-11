@@ -44,14 +44,30 @@ export interface Artwork {
   alternates: AlternatePhoto[];
 }
 
-export const artworks = artworksData as Artwork[];
+const allArtworks = artworksData as Artwork[];
+
+/** Pieces whose page still works by direct URL but that nothing on the
+ * site lists or links to (grid, carousels, series covers, NEXT). */
+const UNLISTED_IDS = new Set([
+  '2026-03-23-aloe-01',
+  '2026-03-23-atck-01',
+  '2025-02-27-see-you-01',
+  '2025-02-27-see-you-02',
+  '201', // Urine Test
+  '2013-08-10-gene-01',
+  '2013-07-14-untitled-10-01', // transformation of the pig prince
+  '2013-07-13-helen-anne-01',
+  '210', // Untitled (#nails)
+]);
+
+export const artworks = allArtworks.filter((a) => !UNLISTED_IDS.has(a.id));
 
 export type SortKey = 'date-desc' | 'date-asc' | 'title-asc';
 export type SizeBucket = 'all' | 'small' | 'medium' | 'large';
 
 // Keep in sync with SERIES_TAGS in scripts/import_art.py.
 export const SERIES = [
-  'Psychological landscape',
+  'Recent work',
   'Resin',
   'Collage / assemblage',
   'Haunted spaces (curtains)',
@@ -179,7 +195,7 @@ export function useArtworks() {
 }
 
 export function getArtworkById(id: string): Artwork | undefined {
-  return artworks.find((a) => a.id === id);
+  return allArtworks.find((a) => a.id === id);
 }
 
 /** Next piece within `orderedList` (the grid's current filter/sort view,

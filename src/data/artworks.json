@@ -1,5 +1,137 @@
 [
   {
+    "id": "IMG_2205",
+    "title": "Untitled (purple)",
+    "year": 2026,
+    "captureDate": "2026-11-25",
+    "sortDate": "2026-12-13",
+    "width": 4284,
+    "height": 3381,
+    "megapixels": 14.5,
+    "medium": "Oil and acrylic on canvas",
+    "physicalSize": null,
+    "shows": null,
+    "notes": null,
+    "bodyOfWork": null,
+    "series": [
+      "Recent work"
+    ],
+    "thumb": "/images/thumb/IMG_2205.jpg",
+    "cardThumb": null,
+    "full": "/images/full/IMG_2205.jpg",
+    "backgroundColor": "#68775c",
+    "vignette": false,
+    "vignetteBlur": 0,
+    "vignetteInset": 0,
+    "vignetteSides": "all",
+    "imagePadding": 0,
+    "fillOverride": null,
+    "cardBackground": "transparent",
+    "cardObjectFit": "cover",
+    "cardZoom": 1,
+    "paddingY": 0,
+    "alternates": []
+  },
+  {
+    "id": "IMG_2238",
+    "title": "Untitled (blue)",
+    "year": 2026,
+    "captureDate": "2026-11-25",
+    "sortDate": "2026-12-11",
+    "width": 3024,
+    "height": 2521,
+    "megapixels": 7.6,
+    "medium": "Oil and acrylic on canvas",
+    "physicalSize": null,
+    "shows": null,
+    "notes": null,
+    "bodyOfWork": null,
+    "series": [
+      "Recent work"
+    ],
+    "thumb": "/images/thumb/IMG_2238.jpg",
+    "cardThumb": null,
+    "full": "/images/full/IMG_2238.jpg",
+    "backgroundColor": "#144765",
+    "vignette": false,
+    "vignetteBlur": 0,
+    "vignetteInset": 0,
+    "vignetteSides": "all",
+    "imagePadding": 0,
+    "fillOverride": null,
+    "cardBackground": "transparent",
+    "cardObjectFit": "cover",
+    "cardZoom": 1,
+    "paddingY": 0,
+    "alternates": []
+  },
+  {
+    "id": "IMG_1422",
+    "title": "Untitled (tower)",
+    "year": 2025,
+    "captureDate": "2025-12-13",
+    "sortDate": "2026-12-10",
+    "width": 3024,
+    "height": 4032,
+    "megapixels": 12.2,
+    "medium": "Mixed media on paper",
+    "physicalSize": null,
+    "shows": null,
+    "notes": null,
+    "bodyOfWork": null,
+    "series": [
+      "Recent work"
+    ],
+    "thumb": "/images/thumb/IMG_1422.jpg",
+    "cardThumb": null,
+    "full": "/images/full/IMG_1422.jpg",
+    "backgroundColor": "#506515",
+    "vignette": false,
+    "vignetteBlur": 0,
+    "vignetteInset": 0,
+    "vignetteSides": "all",
+    "imagePadding": 0,
+    "fillOverride": null,
+    "cardBackground": "transparent",
+    "cardObjectFit": "cover",
+    "cardZoom": 1,
+    "paddingY": 0,
+    "alternates": []
+  },
+  {
+    "id": "IMG_1434",
+    "title": "Untitled (rockets)",
+    "year": 2025,
+    "captureDate": "2025-12-13",
+    "sortDate": "2026-12-09",
+    "width": 3024,
+    "height": 4032,
+    "megapixels": 12.2,
+    "medium": "Mixed media on paper",
+    "physicalSize": null,
+    "shows": null,
+    "notes": null,
+    "bodyOfWork": null,
+    "series": [
+      "Recent work"
+    ],
+    "thumb": "/images/thumb/IMG_1434.jpg",
+    "cardThumb": null,
+    "full": "/images/full/IMG_1434.jpg",
+    "backgroundColor": "#1f5e91",
+    "vignette": false,
+    "vignetteBlur": 0,
+    "vignetteInset": 0,
+    "vignetteSides": "all",
+    "imagePadding": 0,
+    "fillOverride": null,
+    "cardBackground": "transparent",
+    "cardObjectFit": "cover",
+    "cardZoom": 1,
+    "paddingY": 0,
+    "alternates": []
+  },
+  {
     "id": "2026-03-23-temperance-guild-01",
     "title": "Untitled (temperance guild)",
     "year": 2026,
@@ -14,7 +146,7 @@
     "notes": null,
     "bodyOfWork": null,
     "series": [
-      "Psychological landscape"
+      "Recent work"
     ],
     "thumb": "/images/thumb/2026-03-23-temperance-guild-01.jpg",
     "cardThumb": null,
@@ -50,7 +182,7 @@
       "Collage / assemblage"
     ],
     "thumb": "/images/thumb/2026-03-23-lunar-01.jpg",
-    "cardThumb": null,
+    "cardThumb": "/images/thumb/2026-03-23-lunar-01-card.jpg",
     "full": "/images/full/2026-03-23-lunar-01.jpg",
     "backgroundColor": "#6b5059",
     "vignette": false,
@@ -80,7 +212,7 @@
     "notes": null,
     "bodyOfWork": null,
     "series": [
-      "Psychological landscape"
+      "Recent work"
     ],
     "thumb": "/images/thumb/2026-03-23-atck-01.jpg",
     "cardThumb": null,
@@ -113,7 +245,7 @@
     "notes": null,
     "bodyOfWork": null,
     "series": [
-      "Psychological landscape"
+      "Recent work"
     ],
     "thumb": "/images/thumb/2026-03-23-aloe-01.jpg",
     "cardThumb": null,
@@ -179,7 +311,7 @@
     "notes": null,
     "bodyOfWork": null,
     "series": [
-      "Psychological landscape",
+      "Recent work",
       "Haunted spaces (curtains)"
     ],
     "thumb": "/images/thumb/2025-02-27-dark-mountain-01.jpg",
@@ -246,7 +378,7 @@
     "notes": null,
     "bodyOfWork": null,
     "series": [
-      "Psychological landscape"
+      "Recent work"
     ],
     "thumb": "/images/thumb/2025-02-27-1982-01.jpg",
     "cardThumb": null,
@@ -315,7 +447,7 @@
       "Haunted spaces (curtains)"
     ],
     "thumb": "/images/thumb/2024-10-29-untitled-31-01.jpg",
-    "cardThumb": null,
+    "cardThumb": "/images/thumb/2024-10-29-untitled-31-01-card.jpg",
     "full": "/images/full/2024-10-29-untitled-31-01.jpg",
     "backgroundColor": "#176f3c",
     "vignette": false,
@@ -345,7 +477,7 @@
     "notes": null,
     "bodyOfWork": null,
     "series": [
-      "Psychological landscape"
+      "Recent work"
     ],
     "thumb": "/images/thumb/2024-10-29-magic-mountain-01.jpg",
     "cardThumb": null,
@@ -389,7 +521,7 @@
     "notes": null,
     "bodyOfWork": null,
     "series": [
-      "Psychological landscape"
+      "Recent work"
     ],
     "thumb": "/images/thumb/2024-10-29-blue-sunshine-05.jpg",
     "cardThumb": null,
@@ -499,7 +631,7 @@
     "notes": null,
     "bodyOfWork": null,
     "series": [
-      "Psychological landscape"
+      "Recent work"
     ],
     "thumb": "/images/thumb/2023-01-24-untitled-28-01.jpg",
     "cardThumb": null,
@@ -532,7 +664,7 @@
     "notes": "No longer exists, available as digital print, dimensions variable.",
     "bodyOfWork": null,
     "series": [
-      "Psychological landscape"
+      "Recent work"
     ],
     "thumb": "/images/thumb/2023-01-24-untitled-30-01.jpg",
     "cardThumb": null,
@@ -565,7 +697,7 @@
     "notes": null,
     "bodyOfWork": null,
     "series": [
-      "Psychological landscape"
+      "Recent work"
     ],
     "thumb": "/images/thumb/2023-01-20-untitled-23-01.jpg",
     "cardThumb": "/images/thumb/2023-01-20-untitled-23-01-card.jpg",
@@ -609,7 +741,7 @@
     "notes": null,
     "bodyOfWork": null,
     "series": [
-      "Psychological landscape"
+      "Recent work"
     ],
     "thumb": "/images/thumb/2023-01-20-untitled-25-01.jpg",
     "cardThumb": null,
@@ -642,7 +774,7 @@
     "notes": null,
     "bodyOfWork": null,
     "series": [
-      "Psychological landscape"
+      "Recent work"
     ],
     "thumb": "/images/thumb/2023-01-20-untitled-21-01.jpg",
     "cardThumb": null,
@@ -686,7 +818,7 @@
     "notes": null,
     "bodyOfWork": null,
     "series": [
-      "Psychological landscape"
+      "Recent work"
     ],
     "thumb": "/images/thumb/2024-10-29-untitled-301-01.jpg",
     "cardThumb": null,
@@ -730,7 +862,7 @@
     "notes": null,
     "bodyOfWork": null,
     "series": [
-      "Psychological landscape"
+      "Recent work"
     ],
     "thumb": "/images/thumb/2023-01-20-untitled-26-01.jpg",
     "cardThumb": null,
@@ -763,7 +895,7 @@
     "notes": null,
     "bodyOfWork": null,
     "series": [
-      "Psychological landscape"
+      "Recent work"
     ],
     "thumb": "/images/thumb/2023-01-24-untitled-27-01.jpg",
     "cardThumb": null,
@@ -810,7 +942,7 @@
       "Haunted spaces (curtains)"
     ],
     "thumb": "/images/thumb/2023-01-20-untitled-22-01.jpg",
-    "cardThumb": null,
+    "cardThumb": "/images/thumb/2023-01-20-untitled-22-01-card.jpg",
     "full": "/images/full/2023-01-20-untitled-22-01.jpg",
     "backgroundColor": "#149747",
     "vignette": false,
@@ -854,7 +986,7 @@
       "Haunted spaces (curtains)"
     ],
     "thumb": "/images/thumb/2024-10-29-untitled-33-01.jpg",
-    "cardThumb": null,
+    "cardThumb": "/images/thumb/2024-10-29-untitled-33-01-card.jpg",
     "full": "/images/full/2024-10-29-untitled-33-01.jpg",
     "backgroundColor": "#4f3c3d",
     "vignette": false,
@@ -884,7 +1016,7 @@
     "notes": null,
     "bodyOfWork": null,
     "series": [
-      "Psychological landscape"
+      "Recent work"
     ],
     "thumb": "/images/thumb/2023-01-24-untitled-62-01.jpg",
     "cardThumb": null,
@@ -917,7 +1049,7 @@
     "notes": null,
     "bodyOfWork": null,
     "series": [
-      "Psychological landscape",
+      "Recent work",
       "Resin"
     ],
     "thumb": "/images/thumb/2015-09-17-self-moment-01.jpg",
@@ -1006,7 +1138,7 @@
     "notes": null,
     "bodyOfWork": null,
     "series": [
-      "Psychological landscape",
+      "Recent work",
       "Resin",
       "Collage / assemblage"
     ],
@@ -1317,7 +1449,7 @@
       "Resin"
     ],
     "thumb": "/images/thumb/2013-08-03-new-religion-11-01.jpg",
-    "cardThumb": null,
+    "cardThumb": "/images/thumb/2013-08-03-new-religion-11-01-card.jpg",
     "full": "/images/full/2013-08-03-new-religion-11-01.jpg",
     "backgroundColor": "#9cad9a",
     "vignette": false,
@@ -1351,7 +1483,7 @@
       "Resin"
     ],
     "thumb": "/images/thumb/2011-10-16-new-religion-2-01.jpg",
-    "cardThumb": null,
+    "cardThumb": "/images/thumb/2011-10-16-new-religion-2-01-card.jpg",
     "full": "/images/full/2011-10-16-new-religion-2-01.jpg",
     "backgroundColor": "#889f8d",
     "vignette": false,
@@ -1385,7 +1517,7 @@
       "Resin"
     ],
     "thumb": "/images/thumb/2013-08-03-untitled-11-01.jpg",
-    "cardThumb": null,
+    "cardThumb": "/images/thumb/2013-08-03-untitled-11-01-card.jpg",
     "full": "/images/full/2013-08-03-untitled-11-01.jpg",
     "backgroundColor": "#595065",
     "vignette": false,
@@ -1770,7 +1902,7 @@
       "Collage / assemblage"
     ],
     "thumb": "/images/thumb/2013-07-14-untitled-8-01.jpg",
-    "cardThumb": null,
+    "cardThumb": "/images/thumb/2013-07-14-untitled-8-01-card.jpg",
     "full": "/images/full/2013-07-14-untitled-8-01.jpg",
     "backgroundColor": "#cac9c4",
     "vignette": false,

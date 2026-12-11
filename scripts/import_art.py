@@ -44,6 +44,7 @@ import argparse
 import csv
 import json
 import re
+import subprocess
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -60,6 +61,37 @@ FULL_QUALITY = 82
 # strip itself just displays them small via CSS.
 
 DEFAULT_CSV = Path.home() / "Documents/art/art_index_tool/full_index.csv"
+
+# Pillow can't read HEIC, so iPhone originals are converted once (macOS
+# `sips`) into this cache and the cached JPEG is read instead — the original
+# file is never written to.
+HEIC_CACHE = Path(__file__).resolve().parent / ".heic-cache"
+
+# Pieces not (yet) in full_index.csv, added straight from their original
+# files. Same shape as a CSV row; title/date here are placeholders until
+# the real catalog details are known.
+EXTRA_PIECES: list[dict[str, str]] = [
+    {
+        "original_path": str(Path.home() / "Documents/art/studio shots/IMG_2205.png"),
+        "new_title": "Untitled (purple)",
+        "capture_date": "2026-11-25",
+    },
+    {
+        "original_path": str(Path.home() / "Documents/art/studio shots/IMG_2238.png"),
+        "new_title": "Untitled (blue)",
+        "capture_date": "2026-11-25",
+    },
+    {
+        "original_path": str(Path.home() / "Documents/art/IMG_1422.HEIC"),
+        "new_title": "Untitled (tower)",
+        "capture_date": "2025-12-13",
+    },
+    {
+        "original_path": str(Path.home() / "Documents/art/IMG_1434.HEIC"),
+        "new_title": "Untitled (rockets)",
+        "capture_date": "2025-12-13",
+    },
+]
 
 # Every body_of_work tag is reference material by default. Add a name here
 # only once a tagged collection is confirmed to be real curatorial work.
@@ -172,6 +204,10 @@ PHOTO_PADDING_Y_OVERRIDES: dict[str, int] = {
 # pieces sit next to each other in the gallery grid instead of being split
 # apart by their true capture dates.
 SORT_DATE_OVERRIDES: dict[str, str] = {
+    "IMG_2205": "2026-12-13",  # newest three in the Recent work carousel
+    "IMG_2238": "2026-12-11",
+    "IMG_1422": "2026-12-10",  # first in the Recent work carousel
+    "IMG_1434": "2026-12-09",  # second
     "2011-10-16-new-religion-2-01": "2013-08-03",  # sits next to Untitled (new Religion)
 }
 
@@ -270,6 +306,30 @@ CARD_CROP_OVERRIDES: dict[str, tuple[int, int, int, int]] = {
     "2023-01-20-untitled-23-01": (6, 6, 494, 500),  # just the left (curved shape) panel
 }
 
+# Diptychs whose centered square card would land on the seam between the
+# two panels: the card shows only this panel, cut from the art-cropped image.
+CARD_PANEL: dict[str, str] = {
+    "2026-03-23-lunar-01": "right",
+    "2024-10-29-untitled-31-01": "left",  # green drapes
+    "2024-10-29-untitled-33-01": "right",  # Chirotic milieu
+    "2023-01-20-untitled-22-01": "left",  # enforcement (2021)
+    "2013-08-03-untitled-11-01": "right",  # follower
+    "2011-10-16-new-religion-2-01": "right",
+    "2013-08-03-new-religion-11-01": "left",
+    "2013-07-14-untitled-8-01": "left",  # fresh meat market
+}
+CARD_PANEL_INSET = 0.04  # of the panel's width, off each side, so neither the seam nor the outer edge shows
+CARD_PANEL_LONG_EDGE = 960
+
+
+def panel_box(art_box: tuple[int, int, int, int], side: str) -> tuple[int, int, int, int]:
+    l, t, r, b = art_box
+    half = (r - l) / 2
+    inset = half * CARD_PANEL_INSET
+    left = l if side == "left" else l + half
+    return (round(left + inset), t, round(left + half - inset), b)
+
+
 CARD_BACKGROUND_OVERRIDES: dict[str, str] = {
     "2023-01-20-untitled-25-01": "#ffffff",  # Untitled (embrace)
     "2023-01-20-untitled-21-01": "#ffffff",  # Untitled 21
@@ -285,6 +345,10 @@ CARD_BACKGROUND_OVERRIDES: dict[str, str] = {
 # exhibition history are ever pulled from that file — price, sold/sold-to,
 # buyer address, phone and email must never appear here or reach the site.
 PIECE_METADATA: dict[str, dict] = {
+    "IMG_2205": {"medium": "Oil and acrylic on canvas"},  # placeholder
+    "IMG_2238": {"medium": "Oil and acrylic on canvas"},  # placeholder
+    "IMG_1422": {"medium": "Mixed media on paper"},  # placeholder
+    "IMG_1434": {"medium": "Mixed media on paper"},  # placeholder
     "2025-02-27-1982-01": {
         "medium": "Oil and acrylics on canvas",
         "physicalSize": "14 × 14 in",
@@ -501,9 +565,13 @@ PIECE_METADATA: dict[str, dict] = {
 # Body-of-work tags (a piece can sit in several). Keep names in sync with
 # SERIES in src/hooks/useArtworks.ts.
 PL, RES, COL, HAU = (
-    "Psychological landscape", "Resin", "Collage / assemblage", "Haunted spaces (curtains)",
+    "Recent work", "Resin", "Collage / assemblage", "Haunted spaces (curtains)",
 )
 SERIES_TAGS: dict[str, list[str]] = {
+    "IMG_2205": [PL],
+    "IMG_2238": [PL],
+    "IMG_1422": [PL],
+    "IMG_1434": [PL],
     "2026-03-23-aloe-01": [PL],
     "2026-03-23-atck-01": [PL],
     "2026-03-23-lunar-01": [COL],
@@ -631,13 +699,27 @@ ART_CROP_OVERRIDES: dict[str, tuple[int, int, int, int] | None] = {
 }
 
 
+def readable_source(src_path: Path) -> Path:
+    if src_path.suffix.lower() != ".heic":
+        return src_path
+    HEIC_CACHE.mkdir(exist_ok=True)
+    cached = HEIC_CACHE / f"{src_path.stem}.jpg"
+    if not cached.is_file() or cached.stat().st_mtime < src_path.stat().st_mtime:
+        subprocess.run(
+            ["sips", "-s", "format", "jpeg", "-s", "formatOptions", "95", str(src_path), "--out", str(cached)],
+            check=True,
+            capture_output=True,
+        )
+    return cached
+
+
 def detect_art_bbox(src_path: Path) -> tuple[int, int, int, int] | None:
     """Bounding box of the artwork against a near-uniform studio backdrop,
     in the exif-corrected image's pixel coordinates. Samples the backdrop
     color from the corners, masks everything that differs from it, and
     takes that mask's bounding box. Returns None when detection looks
     unreliable (no uniform backdrop, or an implausibly small box)."""
-    with Image.open(src_path) as src:
+    with Image.open(readable_source(src_path)) as src:
         img = ImageOps.exif_transpose(src).convert("RGB")
         w, h = img.size
         scale = 900 / max(w, h)
@@ -697,7 +779,7 @@ def save_derivative(
     src_path: Path, dest_path: Path, long_edge: int, quality: int, crop_box: tuple[int, int, int, int] | None = None
 ) -> str:
     """Saves the resized derivative and returns its estimated background color."""
-    with Image.open(src_path) as img:
+    with Image.open(readable_source(src_path)) as img:
         img = ImageOps.exif_transpose(img)
         img = img.convert("RGB")
         if crop_box:
@@ -714,7 +796,7 @@ def save_card_crop(src_path: Path, dest_path: Path, box: tuple[int, int, int, in
     """Like save_derivative, but crops to `box` (in the exif-corrected
     image's pixel coordinates) before resizing — for a Work-grid card
     thumbnail that should show only part of the full photo."""
-    with Image.open(src_path) as img:
+    with Image.open(readable_source(src_path)) as img:
         img = ImageOps.exif_transpose(img)
         img = img.convert("RGB").crop(box)
         ratio = long_edge / max(img.width, img.height)
@@ -736,6 +818,10 @@ def main():
 
     with csv_path.open(newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
+    for extra in EXTRA_PIECES:
+        with Image.open(readable_source(Path(extra["original_path"]))) as im:
+            w, h = ImageOps.exif_transpose(im).size
+        rows.append({"group_id": "", "width": str(w), "height": str(h), "megapixels": f"{w * h / 1e6:.1f}", **extra})
 
     # Wipe prior derivatives — which pieces are eligible changes between runs
     # as titling/grouping work continues, and stale images would otherwise
@@ -809,7 +895,17 @@ def main():
 
         card_thumb_rel = None
         crop_box = CARD_CROP_OVERRIDES.get(artwork_id)
-        if crop_box:
+        panel = CARD_PANEL.get(artwork_id)
+        if panel:
+            art_box = primary_crop
+            if art_box is None:
+                with Image.open(readable_source(primary_path)) as im:
+                    art_box = (0, 0, *ImageOps.exif_transpose(im).size)
+            card_thumb_rel = f"images/thumb/{artwork_id}-card.jpg"
+            save_card_crop(
+                primary_path, repo_root / "public" / card_thumb_rel, panel_box(art_box, panel), CARD_PANEL_LONG_EDGE, THUMB_QUALITY
+            )
+        elif crop_box:
             card_thumb_rel = f"images/thumb/{artwork_id}-card.jpg"
             save_card_crop(
                 Path(primary["original_path"]), repo_root / "public" / card_thumb_rel, crop_box, THUMB_LONG_EDGE, THUMB_QUALITY

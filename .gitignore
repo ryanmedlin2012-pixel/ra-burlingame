@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# HEIC originals converted for import_art.py
+scripts/.heic-cache
