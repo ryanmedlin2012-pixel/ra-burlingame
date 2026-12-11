@@ -1,15 +1,38 @@
-.bar {
+.panel {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: var(--space-6);
-  padding: var(--space-4) 0;
-  margin-bottom: var(--space-4);
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.title {
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-fg);
+}
+
+.count {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
 }
 
 .group {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
+  gap: var(--space-2);
+  min-width: 0;
 }
 
 .label {
@@ -19,31 +42,47 @@
   color: var(--color-muted);
 }
 
-.input,
-.select {
-  border: 1px solid var(--color-border);
-  background: var(--color-bg);
-  padding: var(--space-1) var(--space-2);
-  min-width: 160px;
+/* Underlined fields rather than boxes keep the panel quiet; the line
+   darkens on hover/focus to show what's live. */
+.field {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+  background: transparent;
+  padding: var(--space-1) 0 var(--space-2);
+  font: inherit;
+  font-size: var(--text-sm);
+  color: var(--color-fg);
 }
 
-.input:focus,
-.select:focus {
+select.field {
+  appearance: none;
+  padding-right: var(--space-4);
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 6px) 55%, 100% 55%;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+
+.field:hover,
+.field:focus {
+  border-bottom-color: var(--color-fg);
+  outline: none;
+}
+
+.field:focus-visible {
   outline: 1px solid var(--color-fg);
-  outline-offset: -1px;
+  outline-offset: 2px;
 }
 
 .yearRange {
   display: flex;
   align-items: center;
-  gap: var(--space-1);
-}
-
-.yearInput {
-  width: 64px;
-  border: 1px solid var(--color-border);
-  background: var(--color-bg);
-  padding: var(--space-1) var(--space-2);
+  gap: var(--space-3);
 }
 
 .dash {
@@ -51,17 +90,20 @@
 }
 
 .chips {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
   gap: var(--space-1);
 }
 
 .chip {
   border: 1px solid var(--color-border);
-  background: var(--color-bg);
-  padding: var(--space-1) var(--space-2);
+  background: transparent;
+  padding: var(--space-2) 0;
+  font: inherit;
   font-size: var(--text-xs);
-  text-transform: uppercase;
   letter-spacing: var(--tracking-wide);
+  color: var(--color-fg);
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -75,18 +117,26 @@
   border-color: var(--color-bg-inverse);
 }
 
-.count {
-  margin-left: auto;
-  align-self: flex-end;
-  font-size: var(--text-xs);
-  color: var(--color-muted);
-  padding-bottom: var(--space-1);
+.foot {
+  display: flex;
+  justify-content: flex-end;
 }
 
-/* Covered by Gallery's own mobileCount, which stays visible even when
-   this whole bar is collapsed behind the FILTERS toggle. */
-@media (max-width: 1024px) {
-  .count {
-    display: none;
-  }
+.reset {
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-fg);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.reset:disabled {
+  color: var(--color-muted);
+  text-decoration: none;
+  cursor: default;
 }

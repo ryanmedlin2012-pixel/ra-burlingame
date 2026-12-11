@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import {
   ACTIVE_SERIES,
   artworks as allArtworks,
@@ -10,6 +10,7 @@ import {
 } from '../hooks/useArtworks';
 import Nav from '../components/Nav';
 import FilterBar from '../components/FilterBar';
+import FilterFab from '../components/FilterFab';
 import GalleryGrid from '../components/GalleryGrid';
 import Footer from '../components/Footer';
 import FeaturedCarousel from '../components/FeaturedCarousel';
@@ -38,7 +39,6 @@ export default function Gallery() {
     series,
     setSeries,
   } = useArtworks();
-  const [filtersOpen, setFiltersOpen] = useState(false);
   const linkQuery = buildFilterQuery({ search, sortKey, yearMin, yearMax, sizeBucket, series });
 
   const featuredParams = { search, sortKey, yearMin, yearMax, sizeBucket, series: FEATURED_SERIES };
@@ -49,44 +49,27 @@ export default function Gallery() {
     [search, sortKey, yearMin, yearMax, sizeBucket],
   );
 
+  const activeCount = [
+    search.trim() !== '',
+    series !== 'all',
+    sortKey !== 'date-desc',
+    yearMin !== YEAR_MIN || yearMax !== YEAR_MAX,
+    sizeBucket !== 'all',
+  ].filter(Boolean).length;
+
+  const resetFilters = () => {
+    setSearch('');
+    setSeries('all');
+    setSortKey('date-desc');
+    setYearMin(YEAR_MIN);
+    setYearMax(YEAR_MAX);
+    setSizeBucket('all');
+  };
+
   return (
     <div className={styles.root}>
       <Nav />
       <div className={styles.page}>
-        <div className={styles.header}>
-          <button
-            type="button"
-            className={styles.filterToggle}
-            onClick={() => setFiltersOpen((v) => !v)}
-          >
-            {filtersOpen ? 'HIDE FILTERS' : 'FILTERS'}
-          </button>
-          <span className={styles.mobileCount}>
-            {artworks.length} / {total}
-          </span>
-        </div>
-
-        <div className={`${styles.filterWrap} ${filtersOpen ? '' : styles.filterWrapCollapsed}`}>
-          <FilterBar
-            search={search}
-            onSearchChange={setSearch}
-            series={series}
-            onSeriesChange={setSeries}
-            sortKey={sortKey}
-            onSortChange={setSortKey}
-            yearMin={yearMin}
-            yearMax={yearMax}
-            yearBoundMin={YEAR_MIN}
-            yearBoundMax={YEAR_MAX}
-            onYearMinChange={setYearMin}
-            onYearMaxChange={setYearMax}
-            sizeBucket={sizeBucket}
-            onSizeBucketChange={setSizeBucket}
-            count={artworks.length}
-            total={total}
-          />
-        </div>
-
         {series === 'all' ? (
           <>
             <FeaturedCarousel title={FEATURED_SERIES} pieces={featuredPieces} linkQuery={featuredQuery} />
@@ -110,6 +93,28 @@ export default function Gallery() {
           </>
         )}
       </div>
+      <FilterFab activeCount={activeCount}>
+        <FilterBar
+          search={search}
+          onSearchChange={setSearch}
+          series={series}
+          onSeriesChange={setSeries}
+          sortKey={sortKey}
+          onSortChange={setSortKey}
+          yearMin={yearMin}
+          yearMax={yearMax}
+          yearBoundMin={YEAR_MIN}
+          yearBoundMax={YEAR_MAX}
+          onYearMinChange={setYearMin}
+          onYearMaxChange={setYearMax}
+          sizeBucket={sizeBucket}
+          onSizeBucketChange={setSizeBucket}
+          count={artworks.length}
+          total={total}
+          onReset={resetFilters}
+          canReset={activeCount > 0}
+        />
+      </FilterFab>
       <Footer />
     </div>
   );
