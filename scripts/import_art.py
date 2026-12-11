@@ -907,6 +907,9 @@ def main():
             primary_path, repo_root / "public" / full_rel, FULL_LONG_EDGE, FULL_QUALITY, primary_crop
         )
 
+        with Image.open(repo_root / "public" / full_rel) as im:
+            full_width, full_height = im.size
+
         card_thumb_rel = None
         crop_box = CARD_CROP_OVERRIDES.get(artwork_id)
         panel = CARD_PANEL.get(artwork_id)
@@ -976,6 +979,8 @@ def main():
             "thumb": f"/{thumb_rel}",
             "cardThumb": f"/{card_thumb_rel}" if card_thumb_rel else None,
             "full": f"/{full_rel}",
+            "fullWidth": full_width,
+            "fullHeight": full_height,
             "backgroundColor": background_color,
             "vignette": primary_vignette,
             "vignetteBlur": primary_blur,

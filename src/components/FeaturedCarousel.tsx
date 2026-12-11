@@ -126,7 +126,14 @@ export default function FeaturedCarousel({
               draggable={false}
             >
               <span className={styles.frame}>
-                <img src={a.full} alt={a.title} loading="lazy" draggable={false} />
+                <img
+                  src={a.full}
+                  alt={a.title}
+                  width={a.fullWidth}
+                  height={a.fullHeight}
+                  loading="lazy"
+                  draggable={false}
+                />
               </span>
               <span className={styles.caption}>{a.title}</span>
             </Link>

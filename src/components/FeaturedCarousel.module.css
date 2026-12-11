@@ -53,17 +53,25 @@
   gap: var(--space-4);
   overflow-x: auto;
   scroll-snap-type: x proximity;
-  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
   scrollbar-width: none;
   padding-right: var(--gutter);
   cursor: grab;
   user-select: none;
 }
 
+/* Touch screens: every swipe settles on a piece rather than wherever the
+   finger let go. */
+@media (pointer: coarse) {
+  .track {
+    scroll-snap-type: x mandatory;
+    cursor: auto;
+  }
+}
+
 .dragging {
   cursor: grabbing;
   scroll-snap-type: none;
-  scroll-behavior: auto;
 }
 
 .dragging .item {
@@ -89,6 +97,7 @@
 
 .item {
   flex: 0 0 auto;
+  -webkit-touch-callout: none;
   scroll-snap-align: start;
   display: flex;
   flex-direction: column;
@@ -99,6 +108,9 @@
    breathing room on all sides inside a very faint 1px border. */
 .frame {
   height: var(--frame-h);
+  /* keeps a landscape piece narrower than a phone screen, so the next one
+     peeks in and each swipe has a nearby snap point */
+  max-width: 85vw;
   padding: calc(var(--frame-h) * 0.125);
   border: 1px solid #ececec;
   box-sizing: border-box;
@@ -107,10 +119,14 @@
   justify-content: center;
 }
 
+/* width/height attributes give the img its aspect ratio before it loads,
+   so lazy images don't resize the row mid-swipe; object-fit keeps the
+   ratio when max-width narrows the box. */
 .frame img {
   height: 100%;
   width: auto;
-  max-width: none;
+  max-width: 100%;
+  object-fit: contain;
   display: block;
 }
 

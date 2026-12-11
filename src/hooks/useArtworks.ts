@@ -30,6 +30,8 @@ export interface Artwork {
   thumb: string;
   cardThumb: string | null;
   full: string;
+  fullWidth: number;
+  fullHeight: number;
   backgroundColor: string;
   vignette: boolean;
   vignetteBlur: number;
