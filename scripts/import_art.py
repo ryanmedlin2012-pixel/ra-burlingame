@@ -317,6 +317,7 @@ CARD_PANEL: dict[str, str] = {
     "2011-10-16-new-religion-2-01": "right",
     "2013-08-03-new-religion-11-01": "left",
     "2013-07-14-untitled-8-01": "left",  # fresh meat market
+    "2023-01-24-untitled-30-01": "left",  # Untitled 2023, "Now a major motion picture"
 }
 CARD_PANEL_INSET = 0.04  # of the panel's width, off each side, so neither the seam nor the outer edge shows
 CARD_PANEL_LONG_EDGE = 960
@@ -586,8 +587,8 @@ SERIES_TAGS: dict[str, list[str]] = {
     "2024-10-29-untitled-32-01": [HAU],
     "201": [COL],
     "2023-05-25-chirotic-mileau-01": [HAU],
-    "2023-01-24-untitled-28-01": [PL],
-    "2023-01-24-untitled-30-01": [PL],
+    "2023-01-24-untitled-28-01": [],
+    "2023-01-24-untitled-30-01": [],
     "2023-01-20-untitled-21-01": [PL],
     "2023-01-20-untitled-25-01": [PL],
     "2023-01-20-untitled-23-01": [PL],

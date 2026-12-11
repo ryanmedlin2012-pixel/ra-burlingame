@@ -630,9 +630,7 @@
     "shows": null,
     "notes": null,
     "bodyOfWork": null,
-    "series": [
-      "Recent work"
-    ],
+    "series": [],
     "thumb": "/images/thumb/2023-01-24-untitled-28-01.jpg",
     "cardThumb": null,
     "full": "/images/full/2023-01-24-untitled-28-01.jpg",
@@ -663,11 +661,9 @@
     "shows": null,
     "notes": "No longer exists, available as digital print, dimensions variable.",
     "bodyOfWork": null,
-    "series": [
-      "Recent work"
-    ],
+    "series": [],
     "thumb": "/images/thumb/2023-01-24-untitled-30-01.jpg",
-    "cardThumb": null,
+    "cardThumb": "/images/thumb/2023-01-24-untitled-30-01-card.jpg",
     "full": "/images/full/2023-01-24-untitled-30-01.jpg",
     "backgroundColor": "#cfbeb4",
     "vignette": false,
