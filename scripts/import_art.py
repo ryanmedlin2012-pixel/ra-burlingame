@@ -204,9 +204,9 @@ PHOTO_PADDING_Y_OVERRIDES: dict[str, int] = {
 # pieces sit next to each other in the gallery grid instead of being split
 # apart by their true capture dates.
 SORT_DATE_OVERRIDES: dict[str, str] = {
-    "IMG_2205": "2026-12-13",  # newest three in the Recent work carousel
+    "IMG_2205": "2026-12-13",  # newest three in the Featured work carousel
     "IMG_2238": "2026-12-11",
-    "IMG_1422": "2026-12-10",  # first in the Recent work carousel
+    "IMG_1422": "2026-12-10",  # first in the Featured work carousel
     "IMG_1434": "2026-12-09",  # second
     "2011-10-16-new-religion-2-01": "2013-08-03",  # sits next to Untitled (new Religion)
 }
@@ -566,7 +566,7 @@ PIECE_METADATA: dict[str, dict] = {
 # Body-of-work tags (a piece can sit in several). Keep names in sync with
 # SERIES in src/hooks/useArtworks.ts.
 PL, RES, COL, HAU = (
-    "Recent work", "Resin", "Collage / assemblage", "Haunted spaces (curtains)",
+    "Featured work", "Resin", "Collage / assemblage", "Haunted spaces (curtains)",
 )
 SERIES_TAGS: dict[str, list[str]] = {
     "IMG_2205": [PL],

@@ -67,7 +67,7 @@ export type SizeBucket = 'all' | 'small' | 'medium' | 'large';
 
 // Keep in sync with SERIES_TAGS in scripts/import_art.py.
 export const SERIES = [
-  'Recent work',
+  'Featured work',
   'Resin',
   'Collage / assemblage',
   'Haunted spaces (curtains)',

@@ -17,7 +17,7 @@ import FeaturedCarousel from '../components/FeaturedCarousel';
 import SeriesTiles from '../components/SeriesTiles';
 import styles from './Gallery.module.css';
 
-const FEATURED_SERIES = 'Recent work';
+const FEATURED_SERIES = 'Featured work';
 
 /** Grid pieces that always sit at the end, whatever the sort. */
 const GRID_LAST_IDS = ['2026-03-23-lunar-01'];
